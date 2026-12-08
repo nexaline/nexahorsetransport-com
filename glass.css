@@ -1,0 +1,150 @@
+/* nexahorsetransport.com: "liquid glass" look on top of the shared styles.css.
+   Same brand as nexahorsetransport.ca (logo, purple, red, yellow, fonts); dark night background,
+   frosted-glass panels. Route maps stay on white so they read clearly. */
+:root {
+  --night: #1B0829;
+  --glass: rgba(106, 44, 145, 0.22);
+  --glass-strong: rgba(61, 23, 88, 0.55);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-hi: rgba(255, 255, 255, 0.10);
+  --soft: #EDE4F4;
+  --muted: #CDBEDB;
+  --usa-blue: #5B8CFF;
+}
+html.com { background: var(--night); }
+html.com body {
+  color: var(--soft);
+  background:
+    radial-gradient(60vw 50vh at 85% 8%, rgba(232, 20, 28, 0.30), transparent 70%),
+    radial-gradient(55vw 55vh at 5% 35%, rgba(106, 44, 145, 0.85), transparent 70%),
+    radial-gradient(45vw 40vh at 70% 70%, rgba(255, 225, 0, 0.16), transparent 70%),
+    radial-gradient(70vw 60vh at 30% 100%, rgba(31, 79, 168, 0.35), transparent 70%),
+    linear-gradient(160deg, #2A0F3E, var(--night) 60%);
+  background-attachment: fixed;
+}
+html.com h1, html.com h2, html.com h3 { color: #fff; }
+html.com p, html.com li { color: var(--soft); }
+html.com .lead { color: var(--muted); }
+html.com a { color: var(--yellow, #FFE100); }
+html.com .btn { color: var(--deep, #3D1758); }
+html.com .btn-secondary { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.55); color: #fff; }
+
+/* Glass panels */
+html.com .site-header,
+html.com .glass,
+html.com .know-card,
+html.com .bc-tier,
+html.com .state-card,
+html.com .com-card,
+html.com .faq-item,
+html.com .site-footer {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 10px 30px rgba(10, 2, 20, 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.com .site-header, html.com .glass, html.com .know-card, html.com .bc-tier, html.com .state-card,
+  html.com .com-card, html.com .faq-item, html.com .site-footer { background: var(--glass-strong); }
+}
+html.com .site-header { position: sticky; top: 12px; z-index: 30; margin: 12px auto 0; max-width: 1200px; width: calc(100% - 24px); border-radius: 999px; border-bottom: 1px solid var(--glass-edge); }
+html.com .site-nav a { color: #fff; border-radius: 999px; }
+@media (hover: hover) and (pointer: fine) { html.com .site-nav a:hover { background: rgba(255, 255, 255, 0.12); } }
+html.com .call-btn { background: var(--yellow, #FFE100); color: var(--deep, #3D1758); border-color: var(--yellow, #FFE100); border-radius: 999px; }
+html.com .site-ca { color: #fff; font-family: var(--font-head, inherit); font-size: 0.9rem; font-weight: 700; white-space: nowrap; text-decoration: none; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--glass-edge); }
+
+html.com .section, html.com .section-white, html.com .prov-hero { background: transparent; border-color: transparent; }
+html.com .prov-hero { padding-top: 56px; }
+html.com .prov-kicker, html.com .us-kicker { color: var(--yellow, #FFE100); }
+html.com .us-only { color: #fff; background: rgba(31, 79, 168, 0.35); border: 1px solid rgba(91, 140, 255, 0.55); border-radius: 14px; padding: 10px 14px; }
+html.com .know-card, html.com .bc-tier, html.com .com-card { border-radius: 22px; }
+html.com .bc-tier { border-top: 3px solid var(--usa-blue); }
+html.com .bc-tier h3 { color: #fff; }
+html.com .bc-tier li, html.com .know-card p, html.com .know-card li { color: var(--soft); }
+html.com .know-note, html.com .explore-links { color: var(--muted); }
+html.com .route-figure { border-radius: 22px; border: 1px solid var(--glass-edge); background: #fff; }
+html.com .route-legend li { color: var(--soft); }
+html.com .state-card { border-radius: 16px; color: #fff; }
+html.com .state-card span { color: #fff; }
+html.com .booking-embed { border-radius: 24px; background: #fff; }
+html.com .site-footer { border-radius: 30px; margin: 40px auto 110px; max-width: 1200px; width: calc(100% - 24px); }
+html.com .site-footer p, html.com .site-footer a, html.com .site-footer span { color: var(--muted); }
+html.com .footer-heading { color: #fff; }
+html.com .skip-link { color: var(--deep, #3D1758); }
+
+/* Example trip box on state pages */
+.example-trip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 22px; }
+.example-trip .com-card { padding: 18px 20px; }
+.example-trip dt { font-family: var(--font-head, inherit); color: var(--yellow, #FFE100); font-size: 1.4rem; font-weight: 800; line-height: 1.2; }
+.example-trip dd { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+/* Home page */
+.com-hero { position: relative; min-height: min(92svh, 860px); display: flex; align-items: flex-end; overflow: hidden; margin-top: -84px; }
+.com-hero-photo { position: absolute; inset: 0; }
+.com-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.com-hero-shade { position: absolute; inset: 0; background: linear-gradient(rgba(27, 8, 41, 0.25), rgba(27, 8, 41, 0) 40%, rgba(27, 8, 41, 0.75)); }
+.com-hero .container { position: relative; padding-top: 140px; padding-bottom: 48px; width: 100%; }
+.com-hero-card { max-width: 660px; border-radius: 32px; padding: 30px; }
+.com-hero-card h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.08; margin: 0 0 14px; }
+.com-hero-card .slogan { margin: 6px 0 16px; }
+.com-hero-card .slogan img { width: 100%; height: auto; }
+.com-hero-card .slogan .slogan-phone { display: none; }
+@media (max-width: 560px) { .com-hero-card .slogan .slogan-wide { display: none; } .com-hero-card .slogan .slogan-phone { display: block; } }
+.com-hero-card p { color: #fff; font-size: 1.1rem; }
+.com-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.com-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 26px; }
+.com-card { padding: 22px; }
+.com-card .num { font-family: var(--font-head, inherit); color: var(--yellow, #FFE100); letter-spacing: 0.1em; font-size: 0.85rem; font-weight: 800; }
+.com-card h3 { margin: 6px 0 8px; }
+.popular { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 24px; }
+.popular a.com-card { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; text-decoration: none; }
+.popular a.com-card img { width: 56px; height: auto; border-radius: 4px; }
+.popular a.com-card strong { color: #fff; font-family: var(--font-head, inherit); display: block; }
+.popular a.com-card span { color: var(--muted); font-size: 0.92rem; }
+@media (hover: hover) and (pointer: fine) { .popular a.com-card:hover, .state-card:hover { border-color: rgba(255, 225, 0, 0.6); } }
+.com-map { margin-top: 24px; border-radius: 26px; padding: 10px; }
+.com-map .route-figure { margin: 0; }
+.faq-list { display: grid; gap: 12px; margin-top: 26px; }
+.faq-item { border-radius: 20px; }
+.faq-item summary { cursor: pointer; list-style: none; padding: 18px 22px; font-family: var(--font-head, inherit); font-weight: 700; color: #fff; display: flex; justify-content: space-between; gap: 12px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; color: var(--yellow, #FFE100); font-size: 1.4rem; line-height: 1; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item p { padding: 0 22px 20px; color: var(--muted); }
+.site-banner { position: fixed; left: 12px; right: 12px; bottom: 86px; z-index: 40; max-width: 560px; margin: 0 auto; border-radius: 18px; padding: 12px 14px 12px 18px; display: flex; gap: 12px; align-items: center; justify-content: space-between; color: #fff; }
+.site-banner a { font-weight: 700; }
+.site-banner button { background: none; border: 0; color: #fff; font-size: 1.3rem; cursor: pointer; padding: 4px 8px; }
+@media (prefers-reduced-motion: no-preference) { .site-banner { animation: nx-rise 280ms cubic-bezier(0.23, 1, 0.32, 1); } }
+@keyframes nx-rise { from { opacity: 0; transform: translateY(12px); } }
+.example-trip { margin: 0 0 4px; padding: 0; }
+.example-trip .com-card { background: var(--glass-strong); }
+html.com .trip-title { margin-top: 36px; }
+html.com .cookie-bar p, html.com .cookie-bar { color: #3D1758; }
+html.com .cookie-bar a { color: #6A2C91; }
+html.com .cookie-bar .btn-secondary { background: #fff; color: #6A2C91; border-color: #6A2C91; }
+html.com .know-card h3, html.com .papers-grid h3 { color: #fff; }
+
+/* v1.51: hero photo shows the whole rig (truck and trailer); the card sits in the sky above it */
+.com-hero { align-items: flex-start; }
+.com-hero-photo img { object-position: 50% 78%; }
+.com-hero-shade { background: linear-gradient(rgba(27, 8, 41, 0.35), rgba(27, 8, 41, 0.05) 45%, rgba(27, 8, 41, 0) 70%, rgba(27, 8, 41, 0.55)); }
+.com-hero .container { padding-top: 120px; padding-bottom: 300px; }
+.com-hero-card { max-width: 600px; padding: 26px 28px; }
+@media (min-width: 1300px) { .com-hero .container { padding-bottom: 360px; } }
+@media (max-width: 760px) {
+  .com-hero { display: block; min-height: 0; margin-top: 0; }
+  .com-hero-photo { position: relative; inset: auto; aspect-ratio: 4 / 3; }
+  .com-hero-photo img { object-position: 50% 62%; }
+  .com-hero-shade { display: none; }
+  .com-hero .container { padding-top: 0; padding-bottom: 28px; margin-top: -48px; }
+  .com-hero-card { padding: 20px; }
+}
+@media (min-width: 761px) {
+  .com-hero-photo img { object-position: 50% 8%; }
+  .com-hero .container { padding-top: 112px; }
+  .com-hero-card { max-width: 640px; padding: 22px 26px; }
+  .com-hero-card h1 { font-size: clamp(1.8rem, 3vw, 2.45rem); margin-bottom: 8px; }
+  .com-hero-card .slogan { max-width: 430px; margin: 4px 0 10px; }
+  .com-hero-card p { font-size: 1rem; margin: 0 0 14px; }
+}
