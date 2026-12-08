@@ -1328,3 +1328,9 @@ html.embed .terms-dialog { max-height: min(560px, 90vh); }
 fieldset.horse-foal { display: block; }
 #booking-form #details { min-height: 44px; height: 44px; }
 .step-pair + .step-card { margin-top: 14px; }
+@media (max-width: 1239px) and (min-width: 641px) {
+  .field.location .pick-on-map { position: static; align-self: flex-start; order: 3; }
+}
+
+/* v1.52: the route map fits one screen at 100% (width follows the screen height) */
+.route-figure { max-width: min(100%, calc((100vh - 110px) * 1400 / 1231)); margin-left: auto; margin-right: auto; }
