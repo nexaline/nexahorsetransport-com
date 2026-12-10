@@ -98,7 +98,6 @@
       '<div class="mnav-body">' +
         '<div class="mnav-contact">' +
           '<a class="mnav-contact-call" href="tel:+18444916392">' + icon("call", 24) + "<span><strong>" + T.callUs + "</strong>1-844-491-6392<small>(" + T.tollFree + ")</small></span></a>" +
-          '<a class="mnav-contact-row" href="tel:+14036361639">' + icon("call", 22) + "<span>" + T.textUs + ": +1 403 636 1639</span></a>" +
           '<a class="mnav-contact-row" href="mailto:info@nexahorsetransport.ca">' + icon("mail", 22) + "<span>info@nexahorsetransport.ca</span></a>" +
         "</div>";
   GROUPS.forEach(function (g, i) {

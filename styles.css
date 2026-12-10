@@ -1334,3 +1334,148 @@ fieldset.horse-foal { display: block; }
 
 /* v1.52: the route map fits one screen at 100% (width follows the screen height) */
 .route-figure { max-width: min(100%, calc((100vh - 110px) * 1400 / 1231)); margin-left: auto; margin-right: auto; }
+
+/* ==========================================================================
+   v1.54: desktop presentation, one section per screen (html.desk is set by snap-scroll.js on desktops only;
+   phones and tablets are not touched). The "Sections / Smooth" switch only changes how the page scrolls.
+   ========================================================================== */
+.scroll-mode { display: none; }
+html.desk .scroll-mode { display: flex; position: fixed; left: 16px; bottom: 16px; z-index: 60; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(45, 16, 66, 0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 6px 20px rgba(20, 6, 32, 0.25); font-size: 0.78rem; }
+html.desk .scroll-mode-label { color: #CDBBDD; padding: 0 8px 0 10px; font-weight: 600; }
+html.desk .scroll-mode button { border: 0; background: transparent; color: #F3ECF8; font: inherit; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: background-color .2s var(--ease-out, ease), color .2s var(--ease-out, ease); }
+html.desk .scroll-mode button[aria-pressed="true"] { background: #FFE100; color: #3D1758; }
+html.desk .scroll-mode button:focus-visible { outline: 2px solid #FFE100; outline-offset: 2px; }
+html.snap-on { scroll-behavior: auto; }
+
+@media (min-width: 1024px) and (min-height: 600px) {
+  /* every main section is one screen; content centred; no inner scrollbars */
+  html.desk main > section:not(#home):not([hidden]) { box-sizing: border-box; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: clamp(20px, 4.5vh, 64px); padding-bottom: clamp(20px, 4.5vh, 64px); }
+  html.desk main > section > .container { width: 100%; }
+  html.desk h2 { font-size: clamp(1.7rem, 3.6vh, 2.4rem); }
+  html.desk .lead { margin-bottom: clamp(10px, 2vh, 22px); }
+
+  /* 1. header + hero + trust bar = exactly the first screen */
+  html.desk .hero { box-sizing: border-box; min-height: calc(100vh - var(--hdr, 148px) - var(--trust, 116px)); display: flex; align-items: center; }
+  html.desk .hero-inner { padding-top: clamp(24px, 5vh, 96px); padding-bottom: clamp(24px, 5vh, 104px); }
+  html.desk .hero-photo { max-height: calc(100vh - var(--hdr, 148px) - var(--trust, 116px) - 64px); aspect-ratio: 4 / 3; width: auto; }
+
+  /* 2. How we can help: title + six cards */
+  html.desk #services .service-card { padding: clamp(14px, 2.4vh, 26px); }
+  html.desk #services .service-card h3 { margin-top: clamp(4px, 1vh, 12px); margin-bottom: 6px; }
+  html.desk #services .service-card p { margin: 0; font-size: 0.95rem; }
+
+  /* 3. What your horse travels in: the photo follows the screen height */
+  html.desk #equipment .split-photo.inside-slideshow { max-height: calc(100vh - 2 * clamp(20px, 4.5vh, 64px)); width: auto; flex-basis: auto; height: min(calc(100vh - 2 * clamp(20px, 4.5vh, 64px)), 525px); }
+
+  /* 4. Route map: map on the left sized by the screen height, words on the right */
+  html.desk #route .container { max-width: 1640px; }
+  html.desk #route .section-heading { margin-bottom: clamp(6px, 1.4vh, 14px); }
+  html.desk .route-layout { --map-h: calc(100vh - 2 * clamp(20px, 4.5vh, 64px) - 64px); display: grid; grid-template-columns: minmax(0, calc(var(--map-h) * 1400 / 1231)) minmax(380px, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(20px, 2.2vw, 36px); align-items: start; }
+  html.desk .route-layout > .route-figure { grid-column: 1; grid-row: 1 / span 4; width: 100%; max-width: none; margin: 0; }
+  html.desk .route-layout > :not(.route-figure) { grid-column: 2; min-width: 0; }
+  html.desk .route-layout > .lead { margin-top: 0; font-size: 1rem; }
+  html.desk .route-layout .route-legend { margin-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-size: 0.84rem; }
+  html.desk .route-layout .route-info { margin: 10px 0 0; font-size: 0.9rem; }
+  html.desk .route-layout .usa-block { margin-top: clamp(10px, 2vh, 22px); padding: clamp(14px, 2vh, 22px); font-size: 0.92rem; }
+  html.desk .route-layout .usa-block .lead { font-size: 0.95rem; margin-bottom: 8px; }
+  html.desk .route-layout .usa-block h2 { font-size: clamp(1.2rem, 2.6vh, 1.6rem); }
+  html.desk .route-layout .usa-facts { margin: 8px 0; }
+  html.desk .route-layout .usa-facts li + li { margin-top: 4px; }
+
+  /* 5. Booking: whole form on the screen */
+  html.desk #booking-flow > h2 { margin-top: 0; }
+  html.desk #booking { padding-top: clamp(16px, 3vh, 40px); padding-bottom: clamp(16px, 3vh, 40px); }
+
+  /* 6. Meet the team: Justina's photo stays big, Colt's card beside her text */
+  html.desk #about .lead-large { font-size: 1.05rem; margin-bottom: clamp(10px, 2vh, 24px); }
+  html.desk #about .team-lead { flex-wrap: nowrap; align-items: center; gap: clamp(24px, 3vw, 48px); }
+  html.desk #about .team-photo-frame { flex: 0 0 auto; width: min(560px, calc(100vh - 2 * clamp(20px, 4.5vh, 64px) - 120px)); max-width: none; }
+  html.desk #about .team-text p { margin: 0 0 clamp(6px, 1.2vh, 12px); }
+  html.desk #about .team-stats { margin-top: clamp(8px, 1.6vh, 22px); padding-top: clamp(8px, 1.6vh, 20px); }
+  html.desk #about .team-stats dt { font-size: clamp(1.4rem, 3vh, 2rem); }
+  html.desk #about .team-ai-grid { margin-top: clamp(10px, 1.8vh, 20px); grid-template-columns: minmax(0, 1fr); }
+  html.desk #about .team-card-ai { padding: clamp(10px, 1.6vh, 18px); gap: 16px; }
+  html.desk #about .team-card-ai picture { flex: 0 0 96px; }
+  html.desk #about .team-photo-ai { width: 96px; height: 120px; }
+  html.desk #about .team-card-ai .team-text p { margin-bottom: 6px; }
+
+  /* 7. Questions owners ask */
+  html.desk #faq .faq summary { padding-top: clamp(8px, 1.4vh, 16px); padding-bottom: clamp(8px, 1.4vh, 16px); }
+}
+
+/* Short desktop screens (laptops around 1280×720) */
+@media (min-width: 1024px) and (min-height: 600px) and (max-height: 820px) {
+  html.desk #services .service-card .line-icon { width: 26px; height: 26px; }
+  html.desk #services .section-intro, html.desk #services > .container > p { font-size: 0.95rem; }
+}
+
+/* Booking: Emergency explanation and its small map only when "This is an emergency" is ticked */
+.emergency-row .area-map, .emergency-check .area-hint { display: none; }
+.emergency-row.is-on .area-map { display: block; }
+.emergency-row.is-on .area-hint { display: block; }
+.emergency-row:not(.is-on) { grid-template-columns: minmax(0, 1fr); }
+/* Promo code: a slim inline row (desktop) */
+@media (min-width: 1024px) {
+  .promo { padding: 6px 10px; }
+  .promo-entry { flex: 0 1 auto; }
+  .promo-row { flex: 0 1 300px; }
+  .promo-row input { max-width: 200px; }
+}
+
+@media (min-width: 1024px) and (min-height: 600px) {
+  html.desk .promo-entry { flex-wrap: nowrap; }
+  html.desk .promo { display: inline-flex; max-width: 100%; }
+  html.desk #booking-flow > .lead { font-size: 0.95rem; margin-bottom: 2px; }
+  html.desk #booking-flow > .req-note { margin-bottom: 8px; }
+  html.desk #about .team-stats { flex-wrap: nowrap; gap: clamp(14px, 2vw, 28px); }
+  html.desk #about .team-stats div { min-width: 0; }
+  html.desk #about .team-card-ai .team-text p:not(.team-name):not(.team-title) { font-size: 0.9rem; }
+}
+@media (min-width: 1024px) and (min-height: 600px) and (max-height: 820px) {
+  html.desk .route-layout .usa-block .lead, html.desk .route-layout > .lead { font-size: 0.88rem; line-height: 1.45; }
+  html.desk .route-layout .usa-facts { font-size: 0.85rem; }
+  html.desk #about .team-photo-frame { width: min(560px, calc(100vh - 2 * clamp(20px, 4.5vh, 64px) - 160px)); }
+  html.desk #about .team-text p:not(.team-name):not(.team-title) { font-size: 0.93rem; line-height: 1.5; }
+  html.desk #booking-flow > h2 { font-size: 1.6rem; margin-bottom: 2px; }
+}
+
+@media (min-width: 1024px) and (min-height: 600px) and (max-height: 760px) {
+  html.desk .step-cols .route-map { height: 250px; }
+  html.desk #booking .step-card { padding-top: 12px; padding-bottom: 12px; }
+  html.desk .step-progress { margin-bottom: 8px; }
+  html.desk .step-nav { margin-top: 8px; }
+}
+
+/* the form inside a frame (.com): same compact desktop layout, sized to the visitor's screen (--pvh) */
+html.embed-desk .promo-entry { flex-wrap: nowrap; }
+html.embed-desk .promo { display: inline-flex; max-width: 100%; }
+html.embed-desk #booking { padding: 4px 0 8px; }
+html.embed-desk #booking-flow > h2 { font-size: clamp(1.4rem, calc(var(--pvh, 900px) * 0.034), 2.2rem); margin: 0 0 2px; }
+html.embed-desk #booking-flow > .lead { font-size: 0.95rem; margin-bottom: 2px; }
+html.embed-desk #booking-flow > .req-note { margin-bottom: 8px; }
+html.embed-desk .step-cols .route-map { height: clamp(200px, calc(var(--pvh, 900px) - 600px), 340px); }
+html.embed-desk .map-slot[data-map-slot="2"] .route-map, html.embed-desk .map-slot[data-map-slot="3"] .route-map { height: clamp(180px, calc(var(--pvh, 900px) - 640px), 300px); }
+html.embed-desk #booking .step-card { padding-top: 12px; padding-bottom: 12px; }
+html.embed-desk .step-progress { margin-bottom: 8px; }
+html.embed-desk .step-nav { margin-top: 8px; }
+html.embed-desk #booking-flow > .lead, html.embed-desk #booking-flow > .req-note { display: inline; }
+html.embed-desk #booking-flow > .req-note::before { content: " "; }
+html.embed-desk #booking-flow > .step-progress { margin-top: 10px; }
+html.embed-desk #booking-flow { text-align: center; }
+html.embed-desk #booking-flow > * { text-align: initial; }
+html.embed-desk #booking-flow > h2, html.embed-desk #booking-flow > .lead, html.embed-desk #booking-flow > .req-note { text-align: center; }
+html.embed-short #booking .step-card { gap: 8px; }
+html.embed-short .step-title { font-size: 1.05rem; margin: 0; }
+html.embed-short #booking-flow > h2 { font-size: 1.4rem; }
+html.embed-short .promo { padding: 3px 8px; }
+html.embed-short .step-footnote { display: none; }
+html.embed-short .step-progress { margin-top: 4px; margin-bottom: 6px; }
+html.short .emergency-row.is-on, html.embed-short .emergency-row.is-on { grid-template-columns: minmax(0, 1fr) 88px; gap: 10px; }
+html.short .emergency-check .area-hint, html.embed-short .emergency-check .area-hint { font-size: 0.76rem; line-height: 1.3; margin-top: 2px; }
+html.short .area-map figcaption, html.embed-short .area-map figcaption { display: none; }
+html.short #booking .hint, html.embed-short #booking .hint { margin: 0; }
+html.short #booking-flow > .lead, html.short #booking-flow > .req-note { display: inline; }
+html.short #booking-flow > .req-note::before { content: " "; }
+html.short #booking-flow > .step-progress { margin-top: 8px; }
+html.short #booking-flow { text-align: center; }
+html.short #booking-flow > :not(h2):not(.lead):not(.req-note) { text-align: left; }
