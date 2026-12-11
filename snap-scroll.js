@@ -33,19 +33,21 @@
   }
 
   var animating = false, raf = 0;
-  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  // gentle start, long soft landing, so the page glides instead of jumping
+  function ease(t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+  function easeSoft(t) { return -(Math.cos(Math.PI * t) - 1) / 2 * 0.35 + ease(t) * 0.65; }
   function scrollToY(target, done) {
     cancelAnimationFrame(raf);
     var start = window.scrollY, dist = target - start;
     if (Math.abs(dist) < 2 || reduce.matches) { window.scrollTo(0, target); animating = false; if (done) done(); return; }
-    var dur = Math.min(900, Math.max(520, Math.abs(dist) * 0.45)), t0 = performance.now();
+    var dur = Math.min(1100, Math.max(780, Math.abs(dist) * 0.5)), t0 = performance.now();
     animating = true;
     root.classList.add("snap-moving");
     (function step(now) {
       var t = Math.min(1, (now - t0) / dur);
-      window.scrollTo(0, Math.round(start + dist * ease(t)));
+      window.scrollTo(0, Math.round(start + dist * easeSoft(t)));
       if (t < 1) raf = requestAnimationFrame(step);
-      else { animating = false; root.classList.remove("snap-moving"); if (done) done(); }
+      else { animating = false; root.classList.remove("snap-moving"); onScrollSpy(); if (done) done(); }
     })(t0);
   }
 
@@ -63,7 +65,64 @@
     // going up from part-way into a section returns to that section's top first (handled above); otherwise one stop
     if (dir < 0 && Math.abs(y - cur.top) > 4 && y > cur.top) next = i;
     if (next === i && Math.abs(list[next].top - y) < 2) return;
-    scrollToY(list[next].top);
+    goTo(next, dir);
+  }
+  // arriving content rises softly into place while the page glides, so the move reads as one smooth motion
+  function goTo(n, dir) {
+    var list = stops(); if (!list[n]) return;
+    var el = list[n].el;
+    if (el && !reduce.matches) {
+      el.style.setProperty("--enter-y", (dir < 0 ? -1 : 1) * 36 + "px");
+      el.classList.add("snap-enter");
+      void el.offsetWidth;
+      requestAnimationFrame(function () { el.classList.remove("snap-enter"); });
+    }
+    setActive(n);
+    scrollToY(list[n].top);
+  }
+
+  // dots on the right: where you are, and a click goes straight to a section
+  var NAMES = { home: "Home", "com-hero": "Home", services: "How we can help", why: "Why Nexa", equipment: "Your horse's trailer",
+    route: "Route map", map: "Route map", popular: "Popular states", how: "How it works", booking: "Booking / Estimate",
+    about: "Meet the team", faq: "Questions owners ask" };
+  var dots, dotButtons = [], activeIdx = -1;
+  function sectionName(s, i) {
+    var key = s.id || (s.classList.contains("com-hero") ? "com-hero" : "");
+    if (NAMES[key]) return NAMES[key];
+    var h = s.querySelector("h2, h1"); return h ? h.textContent.trim().replace(/\s+/g, " ").slice(0, 32) : "Section " + (i + 1);
+  }
+  function buildDots() {
+    dots = document.createElement("nav");
+    dots.className = "section-dots";
+    dots.setAttribute("aria-label", "Page sections");
+    var list = sections();
+    list.forEach(function (s, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "section-dot";
+      b.setAttribute("aria-label", sectionName(s, i));
+      b.innerHTML = '<span class="section-dot-label">' + sectionName(s, i).replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>";
+      b.addEventListener("click", function () { var cur = activeIdx; goTo(i, i >= cur ? 1 : -1); });
+      dots.appendChild(b); dotButtons.push(b);
+    });
+    document.body.appendChild(dots);
+  }
+  function setActive(n) {
+    var secCount = dotButtons.length;
+    var idx = Math.min(n, secCount - 1);
+    if (idx === activeIdx) return;
+    activeIdx = idx;
+    dotButtons.forEach(function (b, i) { b.classList.toggle("is-active", i === idx); if (i === idx) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+  }
+  var spy = 0;
+  function onScrollSpy() {
+    if (animating || spy) return;
+    spy = requestAnimationFrame(function () {
+      spy = 0;
+      var list = sections(), mid = window.scrollY + window.innerHeight * 0.45, idx = 0;
+      list.forEach(function (s, i) { var top = i === 0 ? 0 : s.getBoundingClientRect().top + window.scrollY; if (top <= mid) idx = i; });
+      setActive(idx);
+    });
   }
 
   // One gesture = one move, however many lines the mouse wheel is set to scroll and however long a trackpad keeps
@@ -105,7 +164,7 @@
     var dir = 0;
     if (e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) dir = 1;
     else if (e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey)) dir = -1;
-    else if (e.key === "Home") { e.preventDefault(); scrollToY(0); return; }
+    else if (e.key === "Home") { e.preventDefault(); goTo(0, -1); return; }
     else if (e.key === "End") { e.preventDefault(); var l = stops(); scrollToY(l[l.length - 1].top); return; }
     if (!dir) return;
     e.preventDefault();
@@ -177,7 +236,10 @@
   function init() {
     if (root.classList.contains("embed")) { if (window.parent !== window) initEmbed(); return; }
     buildSwitch();
+    buildDots();
     apply();
+    onScrollSpy();
+    window.addEventListener("scroll", onScrollSpy, { passive: true });
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", apply);

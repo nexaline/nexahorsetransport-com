@@ -1479,3 +1479,22 @@ html.short #booking-flow > .req-note::before { content: " "; }
 html.short #booking-flow > .step-progress { margin-top: 8px; }
 html.short #booking-flow { text-align: center; }
 html.short #booking-flow > :not(h2):not(.lead):not(.req-note) { text-align: left; }
+
+/* v1.57: dots on the right show which section you are on (desktop only); hover shows its name, click goes there */
+.section-dots { display: none; }
+html.desk .section-dots { display: flex; flex-direction: column; gap: 14px; position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 60; padding: 10px 6px; border-radius: 999px; background: rgba(45, 16, 66, 0.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html.desk .section-dot { position: relative; width: 12px; height: 12px; padding: 0; border-radius: 50%; border: 2px solid #FFFFFF; background: rgba(106, 44, 145, 0.55); box-shadow: 0 1px 4px rgba(20, 6, 32, 0.35); cursor: pointer; transition: transform .3s var(--ease-out, ease), background-color .3s var(--ease-out, ease); }
+html.desk .section-dot.is-active { background: #FFE100; transform: scale(1.35); }
+html.desk .section-dot:focus-visible { outline: 2px solid #FFE100; outline-offset: 3px; }
+html.desk .section-dot-label { position: absolute; right: calc(100% + 14px); top: 50%; transform: translate(6px, -50%); white-space: nowrap; padding: 5px 10px; border-radius: 8px; background: #3D1758; color: #FFFFFF; font-size: 0.8rem; font-weight: 700; line-height: 1; opacity: 0; pointer-events: none; transition: opacity .2s var(--ease-out, ease), transform .2s var(--ease-out, ease); }
+html.desk .section-dot.is-active .section-dot-label { font-weight: 800; }
+@media (hover: hover) and (pointer: fine) {
+  html.desk .section-dot:hover { transform: scale(1.25); }
+  html.desk .section-dot:hover .section-dot-label, html.desk .section-dot:focus-visible .section-dot-label { opacity: 1; transform: translate(0, -50%); }
+}
+/* while moving, the arriving section's content rises softly into place (Sections mode only) */
+html.snap-on main > section > :not(.com-hero-photo):not(.com-hero-shade) { transition: opacity .7s cubic-bezier(0.23, 1, 0.32, 1), transform .7s cubic-bezier(0.23, 1, 0.32, 1); }
+html.snap-on main > section.snap-enter > :not(.com-hero-photo):not(.com-hero-shade) { opacity: 0.2; transform: translateY(var(--enter-y, 36px)); transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.snap-on main > section > *, html.snap-on main > section.snap-enter > * { transition: none; transform: none; opacity: 1; }
+}
