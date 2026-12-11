@@ -33,6 +33,7 @@
       [T.booking, home("#booking")],
       ["Routes map", home("#map")],
       ["All 48 states", "usa-horse-transport.html"],
+      ["Ship a horse USA ⇄ Canada: papers", "ship-horse-usa-to-canada.html"],
       ["How it works", home("#how")],
       ["Questions (FAQ)", home("#faq")]
     ] },
@@ -49,7 +50,6 @@
     { title: "Inside Canada", links: [
       ["Canadian site", "https://nexahorsetransport.ca/"],
       ["Coast to Coast Canada", "https://nexahorsetransport.ca/coast-to-coast-horse-transport-canada.html"],
-      ["Papers for the Canada–US border", "https://nexahorsetransport.ca/horse-papers-canada-usa-border.html"],
       ["Events calendar", "https://nexahorsetransport.ca/events.html"]
     ] }
   ];

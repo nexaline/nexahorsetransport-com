@@ -226,3 +226,9 @@ html.com .fact-list li { padding: 18px 20px; border-radius: 20px; background: va
 @media (min-width: 1024px) and (min-height: 600px) { html.com.desk main > section#booking:not(.com-hero) { padding-bottom: 12px; padding-top: calc(var(--hdr, 84px) + 16px); } }
 html.com.desk.short #booking .booking-note { display: none; }
 @media (min-width: 1024px) and (min-height: 600px) { html.com.desk.short main > section#booking:not(.com-hero) { padding-top: calc(var(--hdr, 84px) + 2px); padding-bottom: 4px; } }
+
+/* v1.56: estimate call-to-action on the USA to Canada guide */
+.guide-cta { margin: 18px 0 8px; }
+.guide-cta p:last-child { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
+.guide-cta a.btn-outline-light { color: #fff; text-decoration: none; }
+.guide-cta a.btn { text-decoration: none; }
