@@ -2,7 +2,8 @@
    Google Analytics loads ONLY after the visitor clicks Accept.
    The choice is saved in this browser; "Cookie settings" in the footer changes it. */
 (function () {
-  var GA_ID = "G-487SEMES3J";
+  // Each site has its own Google Analytics property: nexahorsetransport.ca and nexahorsetransport.com.
+  var GA_ID = location.hostname.indexOf("nexahorsetransport.com") >= 0 ? "G-HCF0Q097HN" : "G-487SEMES3J";
   var KEY = "nexaCookieChoice"; // "accepted" | "declined"
   var fr = (document.documentElement.lang || "").indexOf("fr") === 0;
   var embed = document.documentElement.classList.contains("embed");
@@ -30,6 +31,22 @@
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
     document.head.appendChild(s);
   }
+
+  // Events: "generate_lead" when a visitor sees their estimate, "booking_request" when a request is sent.
+  // Counted only when Analytics is on (the visitor clicked Accept). Inside the booking frame on
+  // nexahorsetransport.com, the event goes to the .com page, which counts it with its own consent.
+  var SITE = (/[?&]site=com\b/.test(location.search) || location.hostname.indexOf("nexahorsetransport.com") >= 0) ? "com" : "ca";
+  window.nexaTrack = function (name, params) {
+    params = params || {};
+    params.site = SITE;
+    if (embed) { try { window.parent.postMessage({ nexaEvent: name, nexaParams: { lead_type: params.lead_type } }, "*"); } catch (e) {} return; }
+    if (loaded && window.gtag) window.gtag("event", name, params);
+  };
+  if (!embed) window.addEventListener("message", function (e) {
+    if (e.origin !== "https://nexahorsetransport.ca" || !e.data || !/^(generate_lead|booking_request)$/.test(e.data.nexaEvent || "")) return;
+    var p = e.data.nexaParams || {};
+    window.nexaTrack(e.data.nexaEvent, { lead_type: String(p.lead_type || "").slice(0, 20) });
+  });
 
   function clearGACookies() {
     document.cookie.split(";").forEach(function (c) {
