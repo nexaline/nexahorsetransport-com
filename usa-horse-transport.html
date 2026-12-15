@@ -31,7 +31,7 @@
   <header class="site-header"><div class="container header-inner">
     <a href="index.html" class="logo"><img src="nexa-logo-header.svg" alt="Nexa Horse Transport: Canada ⇄ USA horse transport" width="163" height="56"></a>
     <nav class="site-nav" aria-label="Main"><a href="index.html#map">Routes</a><a href="usa-horse-transport.html">All 48 states</a><a href="index.html#how">How it works</a><a href="#booking">Booking / Estimate</a><a href="index.html#faq">FAQ</a></nav>
-    <a class="site-ca" href="https://nexahorsetransport.ca/" hreflang="en-CA" title="Trips inside Canada">🇨🇦 Canadian site</a>
+    <a class="site-ca" href="https://nexahorsetransport.ca/" hreflang="en-CA" title="Trips inside Canada"><img src="/images/flags/canada.svg" alt="" width="21" height="14" style="vertical-align:-2px;border-radius:2px"> Canadian site</a>
     <a class="call-btn" href="tel:+18444916392">Call 1-844-491-6392</a>
   </div></header>
   <main id="main" class="state-page">
@@ -67,8 +67,12 @@
   <script>
     /* Booking form (served from nexahorsetransport.ca): grow the frame to fit the form */
     window.addEventListener("message", function (e) {
-      if (e.origin !== "https://nexahorsetransport.ca" || !e.data || !e.data.nexaBookingHeight) return;
-      var f = document.querySelector(".booking-embed"); if (f) f.style.height = Math.max(600, e.data.nexaBookingHeight) + "px";
+      if (e.origin !== "https://nexahorsetransport.ca" || !e.data) return;
+      var f = document.querySelector(".booking-embed"); if (!f) return;
+      // v1.86: full-screen booking: the frame fills the window and this page stops scrolling until Exit
+      if ("nexaBookingFocus" in e.data) { var on = !!e.data.nexaBookingFocus; f.style.cssText = on ? "position:fixed;inset:0;width:100vw;height:100vh;max-width:none;margin:0;border:0;z-index:2147483000" : (f.dataset.h ? "height:" + f.dataset.h : ""); document.documentElement.style.overflow = document.body.style.overflow = on ? "hidden" : ""; f.dataset.focus = on ? "1" : ""; return; }
+      if (!e.data.nexaBookingHeight || f.dataset.focus) return;
+      f.dataset.h = Math.max(600, e.data.nexaBookingHeight) + "px"; f.style.height = f.dataset.h;
     });
   </script>
   <script src="consent.js?v=1.46" defer></script>
