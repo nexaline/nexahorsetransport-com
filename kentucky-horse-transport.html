@@ -169,7 +169,7 @@
     </div></section>
 
     <section id="booking" class="section" aria-label="Booking / Estimate"><div class="container">
-      <iframe class="booking-embed" src="https://nexahorsetransport.ca/?embed=booking&amp;site=com" title="Booking / Estimate form" loading="lazy"></iframe>
+      <iframe class="booking-embed" src="https://nexahorsetransport.ca/?embed=booking&amp;site=com&amp;v=1.89" title="Booking / Estimate form" loading="lazy"></iframe>
       <noscript><p><a class="btn btn-large" href="https://nexahorsetransport.ca/#booking">Open the Booking / Estimate form</a></p></noscript>
     </div></section>
 
@@ -185,11 +185,13 @@
   <div class="footer-col"><p class="footer-heading">Inside Canada</p><a href="https://nexahorsetransport.ca/" hreflang="en-CA">nexahorsetransport.ca</a><a href="https://nexahorsetransport.ca/coast-to-coast-horse-transport-canada.html">Coast to Coast Canada</a><a href="https://nexahorsetransport.ca/terms.html">Terms &amp; Conditions</a><a href="https://nexahorsetransport.ca/privacy.html">Privacy Policy</a></div></div><div class="container footer-bottom"><span>© 2026 Nexa Horse Transport · Nexa Line Ltd.</span><span class="footer-founder">Founder &amp; President: Mohammad Reza &middot; <a href="mailto:mohammad@nexahorsetransport.ca">mohammad@nexahorsetransport.ca</a> &middot; <a href="tel:+16475811547">647-581-1547</a></span></div></footer>
   <script>
     /* Booking form (served from nexahorsetransport.ca): grow the frame to fit the form */
+    /* v1.89: a tablet held upright (iPad) shows the booking in the laptop layout, shrunk to fit (no scrolling) */
+    function nxTablet(on) { var vm = document.querySelector('meta[name="viewport"]'); if (!vm) return; if (!vm.dataset.old) vm.dataset.old = vm.getAttribute("content"); var tab = window.matchMedia && matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) >= 700; vm.setAttribute("content", on && tab && window.innerWidth < 980 ? "width=1180" : vm.dataset.old); }
     window.addEventListener("message", function (e) {
       if (e.origin !== "https://nexahorsetransport.ca" || !e.data) return;
       var f = document.querySelector(".booking-embed"); if (!f) return;
       // v1.86: full-screen booking: the frame fills the window and this page stops scrolling until Exit
-      if ("nexaBookingFocus" in e.data) { var on = !!e.data.nexaBookingFocus; f.style.cssText = on ? "position:fixed;inset:0;width:100vw;height:100vh;max-width:none;margin:0;border:0;z-index:2147483000" : (f.dataset.h ? "height:" + f.dataset.h : ""); document.documentElement.style.overflow = document.body.style.overflow = on ? "hidden" : ""; f.dataset.focus = on ? "1" : ""; return; }
+      if ("nexaBookingFocus" in e.data) { var on = !!e.data.nexaBookingFocus; f.style.cssText = on ? "position:fixed;inset:0;width:100vw;height:100vh;max-width:none;margin:0;border:0;z-index:2147483000" : (f.dataset.h ? "height:" + f.dataset.h : ""); document.documentElement.style.overflow = document.body.style.overflow = on ? "hidden" : ""; f.dataset.focus = on ? "1" : ""; nxTablet(on); return; }
       if (!e.data.nexaBookingHeight || f.dataset.focus) return;
       f.dataset.h = Math.max(600, e.data.nexaBookingHeight) + "px"; f.style.height = f.dataset.h;
     });
