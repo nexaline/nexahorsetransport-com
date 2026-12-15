@@ -232,3 +232,17 @@ html.com.desk.short #booking .booking-note { display: none; }
 .guide-cta p:last-child { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
 .guide-cta a.btn-outline-light { color: #fff; text-decoration: none; }
 .guide-cta a.btn { text-decoration: none; }
+
+/* v1.88: "Services" menu in the top bar: the USA guide, all 48 states and the most searched states, as real
+   links in every page (good for Google). Opens on hover or keyboard focus; on a touch screen the button
+   itself opens the All 48 states page. Phones use the Menu panel instead. */
+html.com .nav-more { position: relative; display: inline-flex; }
+html.com .nav-more-btn { color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+html.com .nav-more-btn:hover, html.com .nav-more:focus-within .nav-more-btn { background: rgba(255, 255, 255, 0.12); }
+html.com .nav-more-menu { display: none; position: absolute; left: 50%; transform: translateX(-50%); top: 100%; margin-top: 6px; min-width: 250px; padding: 8px; border-radius: 18px; background: #2A0F3E; border: 1px solid var(--glass-edge); box-shadow: 0 14px 34px rgba(10, 2, 20, 0.55); z-index: 50; flex-direction: column; }
+html.com .nav-more-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+html.com .nav-more:focus-within .nav-more-menu { display: flex; }
+@media (hover: hover) and (pointer: fine) { html.com .nav-more:hover .nav-more-menu { display: flex; } }
+html.com .nav-more-menu a { display: block; padding: 8px 12px; border-radius: 12px; color: #fff; white-space: nowrap; text-decoration: none; }
+html.com .nav-more-menu a:hover { background: rgba(255, 255, 255, 0.12); }
+html.com .nav-more-menu .nav-sep { height: 1px; margin: 6px 8px; background: var(--glass-edge); }
