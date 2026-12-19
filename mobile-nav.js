@@ -168,3 +168,40 @@
   }
   if (doc.body) mount(); else doc.addEventListener("DOMContentLoaded", mount);
 })();
+
+/* v1.87 (.ca): the "Services" menu in the slim header (styles in glass-ca.css). The province pages (Alberta, BC,
+   Cross-Canada), All services and About move into it: they stay as links in the page, so Google still sees and
+   follows them. Phones and tablets are not changed (they use the Menu panel). */
+(function () {
+  function run() {
+    var root = document.documentElement, nav = document.querySelector(".site-header .site-nav");
+    if (!nav || root.classList.contains("com") || root.classList.contains("embed") || nav.querySelector(".nav-more")) return;
+    var MOVE = /(^|\/)(alberta-horse-transport\.html|british-columbia-horse-transport\.html|long-distance-horse-transport-canada\.html)$|#(services|about)$/;
+    var links = [].slice.call(nav.children).filter(function (a) { return a.tagName === "A"; });
+    var moved = links.filter(function (a) { return MOVE.test(a.getAttribute("href") || ""); });
+    if (moved.length < 2) return;
+    var wrap = document.createElement("div"), btn = document.createElement("button"), menu = document.createElement("div");
+    wrap.className = "nav-more";
+    btn.type = "button";
+    btn.className = "nav-more-btn";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-haspopup", "true");
+    btn.innerHTML = 'Services <span aria-hidden="true">▾</span>';
+    menu.className = "nav-more-menu";
+    moved.forEach(function (a) {
+      if (/#services$/.test(a.getAttribute("href"))) a.textContent = "All services";
+      menu.appendChild(a);
+    });
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+    nav.insertBefore(wrap, nav.firstChild);
+    function open(v) { wrap.classList.toggle("is-open", v); btn.setAttribute("aria-expanded", v ? "true" : "false"); }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); open(!wrap.classList.contains("is-open")); });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) open(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
+    menu.addEventListener("click", function () { open(false); });
+    // snap-scroll.js measures the header height (--hdr); the header is shorter now, so measure again
+    window.dispatchEvent(new Event("resize"));
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
